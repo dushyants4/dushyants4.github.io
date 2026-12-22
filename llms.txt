@@ -1,0 +1,18 @@
+# Dushyant Sharma
+
+> AI engineer in Delhi, India. I build infrastructure for AI agents. Founder of Gubernaut, a governor that decides, before each call to the model, whether an agent should carry on, change course or stop.
+
+Open to AI engineering roles: agent infrastructure, evals and forward deployed work.
+
+## Work
+
+- [Gubernaut](https://github.com/thegubernaut/gubernaut): open-source packages in Python, Rust and TypeScript. When an agent sends the same request again with its history, as chat clients do, Gubernaut Tiller stops it at the fourth try, before that call is sent; tries 1 to 3 are still sent and billed.
+- [gubernaut-sdk on PyPI](https://pypi.org/project/gubernaut-sdk/): install with `pip install gubernaut-sdk`.
+- [Paper on arXiv, 2607.24339](https://arxiv.org/abs/2607.24339): how the controller works and how I tested it. Not peer reviewed.
+- [Hidden State Bench](https://github.com/dushyants4/hidden-state-bench): a public research benchmark with known answers and a scorer, released December 2026.
+
+## Elsewhere
+
+- [GitHub](https://github.com/thegubernaut)
+- [LinkedIn](https://www.linkedin.com/in/dushyant0401)
+- [gubernaut.com](https://gubernaut.com)
