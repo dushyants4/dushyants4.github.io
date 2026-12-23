@@ -175,8 +175,8 @@ code { font-family: var(--mono); }
 .pill__dot { width: 8px; height: 8px; border-radius: 50%; background: #dfa02a; animation: ping 2.4s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(223, 160, 42, .65); } 70%, 100% { box-shadow: 0 0 0 9px rgba(223, 160, 42, 0); } }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
-.hero__social { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; list-style: none; padding: 0; margin: 22px 0 0; font-size: 15px; }
-.hero__social a { display: inline-block; padding: 4px 0; }
+.hero__social { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; padding: 0; margin: 16px 0 0; font-size: 15px; }
+.hero__social a:not(.btn) { display: inline-block; padding: 4px 0; }
 .hero__scroll { position: absolute; bottom: 24px; left: 50%; translate: -50% 0; width: 26px; height: 42px; border: 1.5px solid var(--chrome-deep); border-radius: 14px; }
 .hero__scroll span { position: absolute; left: 50%; top: 9px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--gold); animation: wheel 2s var(--ease) infinite; }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
@@ -245,6 +245,8 @@ code { font-family: var(--mono); }
 .install__copy { min-height: 36px; padding: 0 14px; font: 500 14px/1 var(--text); color: #dcbd7d; background: transparent; border: 1px solid rgba(197, 160, 89, .6); border-radius: var(--radius); cursor: pointer; transition: background .2s, color .2s; }
 .install__copy:hover, .install__copy.is-done { background: var(--white); color: var(--iron); border-color: var(--white); }
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; font-size: 16px; }
+.links--btn { gap: 10px; margin-top: 20px; }
+.hero__social .btn--ghost, .links--btn .btn--ghost, .contact__cta .btn--ghost { border-color: var(--gold); }
 
 .more { margin: 36px 0 12px; border-top: 1px solid var(--chrome); }
 .more summary { display: flex; align-items: center; gap: 14px; padding: 20px 0 4px; cursor: pointer; list-style: none; font-weight: 600; }
@@ -357,7 +359,6 @@ code { font-family: var(--mono); }
 .contact::before { top: 12px; } .contact::after { bottom: 12px; }
 .contact__title { margin: 0 0 16px; font: 600 clamp(26px, 4.4vw, 46px)/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; }
 .contact p { margin: 0 auto; max-width: 560px; color: var(--slate); font-size: 18px; }
-.contact .contact__clock { margin-top: 10px; font-size: 15.5px; }
 .contact__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
 
 .foot { color: var(--slate); font-size: 15px; }
@@ -439,7 +440,7 @@ code { font-family: var(--mono); }
 @media print {
   @page { margin: 16mm; }
   html, body { background: #fff !important; font-size: 11pt; }
-  .dawn::before, .dawn::after, .dust, .nav, .hero__hall, .hero__light, .sun, .hero__sky, .hero__scroll, .avatar, .lit__glow, .lit__edge, html::before, .hero__cta, .loop, .install, .contact__cta, .contact__clock, .skip, .film, .mcard__film, .film__cap, .press__shot, .posts, .numeral, .pill__dot, .more summary::before, .section__title::after, .project--lead::before, .project--lead::after, .contact::before, .contact::after { display: none !important; }
+  .dawn::before, .dawn::after, .dust, .nav, .hero__hall, .hero__light, .sun, .hero__sky, .hero__scroll, .avatar, .lit__glow, .lit__edge, html::before, .hero__cta, .loop, .install, .contact__cta, .skip, .film, .mcard__film, .film__cap, .press__shot, .posts, .numeral, .pill__dot, .more summary::before, .section__title::after, .project--lead::before, .project--lead::after, .contact::before, .contact::after { display: none !important; }
   .hero { min-height: auto; padding: 0 0 12pt; background: none; }
   .section { padding: 14pt 0; background: none !important; }
   .project--lead, .contact, .mcard, .press, .works, .about__side { padding: 0; margin: 0 0 14pt; background: none; border: 0; box-shadow: none; }

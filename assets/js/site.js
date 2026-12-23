@@ -89,13 +89,6 @@
     } else play();
   }
 
-  // contact: the owner's local time, for readers in other time zones
-  const clock = document.querySelector("[data-clock]");
-  if (clock && typeof Intl !== "undefined") {
-    const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
-    const tick = () => { clock.textContent = `It is ${fmt.format(new Date())} in Delhi right now.`; };
-    tick(); clock.hidden = false; setInterval(tick, 30000);
-  }
   // films: starting one pauses any other, so two never play at once
   document.addEventListener("play", (e) => {
     if (!(e.target instanceof HTMLVideoElement)) return;

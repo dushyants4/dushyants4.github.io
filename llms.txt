@@ -1,18 +1,27 @@
 # Dushyant Sharma
 
-> AI engineer in Delhi, India. I build infrastructure for AI agents. Founder of Gubernaut, a governor that decides, before each call to the model, whether an agent should carry on, change course or stop.
-
-Open to AI engineering roles: agent infrastructure, evals and forward deployed work.
+> AI engineer with a Master of Engineering (MEng) from the University of Guelph, and an expert in building agentic systems and workflows. I built Gubernaut, a governor that decides, before each call to the model, whether an AI agent should carry on, change course or stop.
 
 ## Work
 
-- [Gubernaut](https://github.com/thegubernaut/gubernaut): open-source packages in Python, Rust and TypeScript. When an agent sends the same request again with its history, as chat clients do, Gubernaut Tiller stops it at the fourth try, before that call is sent; tries 1 to 3 are still sent and billed.
+- [Gubernaut](https://github.com/thegubernaut/gubernaut): five open-source packages in Python, Rust and TypeScript, on PyPI, npm and crates.io. When an agent sends the same request again with its history, as chat clients do, Gubernaut Tiller stops the fourth try before it is sent, so that try costs nothing.
 - [gubernaut-sdk on PyPI](https://pypi.org/project/gubernaut-sdk/): install with `pip install gubernaut-sdk`.
-- [Paper on arXiv, 2607.24339](https://arxiv.org/abs/2607.24339): how the controller works and how I tested it. Not peer reviewed.
-- [Hidden State Bench](https://github.com/dushyants4/hidden-state-bench): a public research benchmark with known answers and a scorer, released December 2026.
+- [Paper on arXiv, 2607.24339](https://arxiv.org/abs/2607.24339): how the controller works and how I tested it. Four papers by other authors cite it.
+- [TechBeat Canada Q&A](https://techbeat.ca/latest-news/gubernaut-dushyant-sharma-ai-agent-loops/), 7 October 2026: how Gubernaut spots repeating AI calls, and what comes next.
+- Gemanaut: a payment firewall for Gemini agents, built on Gubernaut for Startup Buildathon India 2026. In a lab test on a Gemini agent, it refused a fake invoice for 18,500 rupees that the agent with no firewall paid.
+- [Solanaut](https://gubernaut.com/solanaut): a firewall for AI agents on Solana, built on Gubernaut for the Colosseum hackathon. On Solana devnet it refused 40 test transactions shaped like real wallet drains, each one before signing, and let all 600 normal payments through in synthetic test streams.
+- [Hidden State Bench](https://github.com/dushyants4/hidden-state-bench): 308 synthetic datasets with their answer keys, and a scorer in Python and MATLAB, released December 2026.
+
+## How I build
+
+- Eight AI agent seats (words, story, design, video, web, research, growth and assembly), each with a written charter. Each one writes only inside its own folder, and nothing is published or sent without my approval.
+- Every figure I publish comes from one register that keeps it with its scope, and a check fails the build on any number it cannot trace.
+- I trust a new check only after I have watched it catch a fault I planted.
 
 ## Elsewhere
 
-- [GitHub](https://github.com/thegubernaut)
+- [GitHub](https://github.com/dushyants4)
 - [LinkedIn](https://www.linkedin.com/in/dushyant0401)
+- [ORCID](https://orcid.org/0009-0007-6534-0347)
+- [Paper on arXiv](https://arxiv.org/abs/2607.24339)
 - [gubernaut.com](https://gubernaut.com)
