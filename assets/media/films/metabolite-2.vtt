@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:02.501
+Each molecule leaves its own fingerprint
+
+00:00:02.501 --> 00:00:04.876
+of peaks in an NMR scan.
+
+00:00:05.137 --> 00:00:07.145
+This project trains a neural network to
+
+00:00:07.145 --> 00:00:09.102
+pick them out of a mixture.
+
+00:00:10.002 --> 00:00:12.475
+These are metabolites, molecules made by
+
+00:00:12.475 --> 00:00:15.377
+living cells. The network is a multi-layer
+
+00:00:15.377 --> 00:00:20.242
+perceptron. From 9,669 examples, it
+
+00:00:20.242 --> 00:00:22.431
+learned 879 of them.
+
+00:00:22.564 --> 00:00:25.856
+It saw each alone, and in ten mixtures.
+
+00:00:26.756 --> 00:00:29.322
+It was tested on fifty new mixtures of two
+
+00:00:29.322 --> 00:00:31.940
+to five metabolites, made by computer.
+
+00:00:32.201 --> 00:00:34.442
+For each, it answered present or absent
+
+00:00:34.442 --> 00:00:37.037
+for all 879.
+
+00:00:37.937 --> 00:00:40.096
+Next: more mixtures of each metabolite,
+
+00:00:40.096 --> 00:00:42.692
+and other models to try.
+
+00:00:43.542 --> 00:00:45.841
+Read by hand, these scans take time and
+
+00:00:45.841 --> 00:00:48.866
+expertise, in fields like cancer research.
+
+00:00:48.999 --> 00:00:51.501
+Done by computer, that work can grow.

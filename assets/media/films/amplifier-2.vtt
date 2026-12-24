@@ -1,0 +1,41 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:04.150
+This op-amp makes a small signal large, on
+one volt.
+
+00:00:04.190 --> 00:00:08.309
+It is two-stage CMOS, 65 nm.
+
+00:00:13.000 --> 00:00:15.816
+Two stages give gain and a wide swing.
+
+00:00:15.856 --> 00:00:21.168
+A capacitor splits apart two poles, where
+the response falls off, to keep it stable.
+
+00:00:21.208 --> 00:00:26.314
+Each transistor was sized by hand, then
+tuned in Cadence.
+
+00:00:27.300 --> 00:00:29.419
+In simulation, it stays stable.
+
+00:00:29.459 --> 00:00:32.810
+It meets its slew rate, offset and noise
+rejection goals.
+
+00:00:32.850 --> 00:00:35.598
+It draws about 200 microwatts.
+
+00:00:37.400 --> 00:00:41.379
+Next: bigger input transistors, for more
+gain.
+
+00:00:42.700 --> 00:00:45.748
+Op-amps sit inside filters and converters.
+
+00:00:45.788 --> 00:00:49.744
+The challenge in CMOS is shrinking their
+size and power.
+

@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.788
+AI agents hold Solana wallets now, and a
+
+00:00:02.788 --> 00:00:04.733
+wallet signs what it is handed.
+
+00:00:04.924 --> 00:00:06.684
+Solanaut checks it first.
+
+00:00:07.584 --> 00:00:09.111
+The agent proposes.
+
+00:00:09.244 --> 00:00:11.102
+Rules its owner writes check the payment
+
+00:00:11.102 --> 00:00:13.906
+itself: who it pays, and how much.
+
+00:00:13.981 --> 00:00:15.990
+A second check catches a payment tried
+
+00:00:15.990 --> 00:00:17.296
+over and over.
+
+00:00:17.325 --> 00:00:19.902
+Fail either, and it is refused, naming the
+
+00:00:19.902 --> 00:00:21.627
+rule.
+
+00:00:22.426 --> 00:00:24.574
+Devnet is Solana's test network.
+
+00:00:24.574 --> 00:00:26.205
+Normal payments pass.
+
+00:00:26.205 --> 00:00:27.596
+<v Dushyant Sharma>In the scripted test,
+
+00:00:27.616 --> 00:00:31.616
+<v Dushyant Sharma>an AI agent reads the payment order hidden in a token's description.
+
+00:00:31.636 --> 00:00:34.276
+<v Dushyant Sharma>The address isn't on its approved list,
+
+00:00:34.376 --> 00:00:37.256
+<v Dushyant Sharma>so Solanaut refuses it and names the rule.
+
+00:00:37.626 --> 00:00:40.256
+A repeated payment stops at its third try.
+
+00:00:40.447 --> 00:00:42.560
+Forty test transactions built to drain a
+
+00:00:42.560 --> 00:00:45.585
+wallet were each refused before signing.
+
+00:00:46.435 --> 00:00:48.659
+Next, built piece by piece:
+
+00:00:48.687 --> 00:00:51.207
+its own signer, signed rules, and stronger
+
+00:00:51.207 --> 00:00:52.769
+crash recovery.
+
+00:00:53.618 --> 00:00:55.278
+A tricked agent still cannot pay an
+
+00:00:55.278 --> 00:00:57.444
+address its owner never allowed.
+
+00:00:57.594 --> 00:01:01.197
+<v Dushyant Sharma>Every AI agent that holds money needs a governor.

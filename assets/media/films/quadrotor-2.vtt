@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:01.400 --> 00:00:04.262
+A drone with four propellers has six ways
+to move.
+
+00:00:04.302 --> 00:00:08.398
+This project designs the control to hold a
+quadrotor to its path.
+
+00:00:09.500 --> 00:00:14.487
+Simplified near take-off, its motion
+equations become Simulink blocks.
+
+00:00:14.527 --> 00:00:16.765
+To go sideways, it tilts.
+
+00:00:25.096 --> 00:00:30.782
+So tilt is the inner control loop, and
+position the outer, each with PID control.
+
+00:00:36.500 --> 00:00:42.060
+In simulation, the tilt settles fast and
+it tracks its path with high accuracy.
+
+00:00:42.100 --> 00:00:46.207
+Simulink also generated C and C++ code.
+
+00:00:53.300 --> 00:00:58.022
+Next: three dimensions, all six ways to
+move, and wind.
+
+00:01:00.200 --> 00:01:03.446
+Drones deliver, keep watch and take
+photos.
+
+00:01:03.486 --> 00:01:07.384
+Control like this lets them work with
+little or no human help.
+

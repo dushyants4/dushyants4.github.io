@@ -1,22 +1,22 @@
 # Dushyant Sharma
 
-> AI engineer with a Master of Engineering (MEng) from the University of Guelph, and an expert in building agentic systems and workflows. I built Gubernaut, a governor that decides, before each call to the model, whether an AI agent should carry on, change course or stop.
+> AI engineer with a Master of Engineering (MEng) from the University of Guelph, who builds agentic systems and workflows. I built Gubernaut, a governor that decides, before each model call, whether an AI agent should carry on, change course or stop, and two payment firewalls on top of it.
 
 ## Work
 
-- [Gubernaut](https://github.com/thegubernaut/gubernaut): five open-source packages in Python, Rust and TypeScript, on PyPI, npm and crates.io. When an agent sends the same request again with its history, as chat clients do, Gubernaut Tiller stops the fourth try before it is sent, so that try costs nothing.
-- [gubernaut-sdk on PyPI](https://pypi.org/project/gubernaut-sdk/): install with `pip install gubernaut-sdk`.
-- [Paper on arXiv, 2607.24339](https://arxiv.org/abs/2607.24339): how the controller works and how I tested it. Four papers by other authors cite it.
-- [TechBeat Canada Q&A](https://techbeat.ca/latest-news/gubernaut-dushyant-sharma-ai-agent-loops/), 7 October 2026: how Gubernaut spots repeating AI calls, and what comes next.
-- Gemanaut: a payment firewall for Gemini agents, built on Gubernaut for Startup Buildathon India 2026. In a lab test on a Gemini agent, it refused a fake invoice for 18,500 rupees that the agent with no firewall paid.
-- [Solanaut](https://gubernaut.com/solanaut): a firewall for AI agents on Solana, built on Gubernaut for the Colosseum hackathon. On Solana devnet it refused 40 test transactions shaped like real wallet drains, each one before signing, and let all 600 normal payments through in synthetic test streams.
-- [Hidden State Bench](https://github.com/dushyants4/hidden-state-bench): 308 synthetic datasets with their answer keys, and a scorer in Python and MATLAB, released December 2026.
+- [Gubernaut](https://github.com/thegubernaut/gubernaut): a governor for AI agents, in five open-source packages in Python, TypeScript and Rust. When an agent resends the same request with its history, as chat clients do, the 4th try is stopped before it is sent. In a July 2026 cost test on loops of identical requests, it cut the bill by 79.8% to 95.9%, across seven setups on four model families.
+- [gubernaut-sdk on PyPI](https://pypi.org/project/gubernaut-sdk/): install with `pip install gubernaut-sdk`. Also [@gubernaut/core on npm](https://www.npmjs.com/package/@gubernaut/core) and [gubernaut-core on crates.io](https://crates.io/crates/gubernaut-core).
+- [The paper on arXiv, 2607.24339](https://arxiv.org/abs/2607.24339): how the governor works, and the test behind it. Cited by four papers from other authors.
+- [TechBeat Canada Q&A](https://techbeat.ca/latest-news/gubernaut-dushyant-sharma-ai-agent-loops/), 7 October 2026: how Gubernaut spots repeating AI calls.
+- Gemanaut: a payment firewall for Gemini agents, built on Gubernaut and entered in Startup Buildathon India 2026. In a lab test, a Gemini agent with no firewall paid a fake invoice for 18,500 rupees; with Gemanaut in front, the fake was refused in every run, on two Gemini models.
+- [Solanaut](https://github.com/dushyants4/solanaut): a firewall for AI agents on Solana, built on Gubernaut and entered in Colosseum's Crypto World's Fair. It checks each payment against its owner's rules before it is signed; in its tests, 40 transactions built like real wallet drains were each refused. Its page: https://gubernaut.com/solanaut
+- [Hidden State Bench](https://github.com/dushyants4/hidden-state-bench): 308 synthetic datasets with their answer keys, and a scorer in Python and MATLAB, released 18 December 2026.
+- Earlier engineering: a neural network trained to pick metabolites out of an NMR scan (a team project), flight control for a four-rotor drone in Simulink, a six-joint robot arm driven from a phone (a team project), a two-stage CMOS amplifier designed at 65 nm, a 3D-printed shredder and a cover machined in simulation (a team project), and a smartphone life-cycle study.
 
-## How I build
+## How the work gets made
 
-- Eight AI agent seats (words, story, design, video, web, research, growth and assembly), each with a written charter. Each one writes only inside its own folder, and nothing is published or sent without my approval.
-- Every figure I publish comes from one register that keeps it with its scope, and a check fails the build on any number it cannot trace.
-- I trust a new check only after I have watched it catch a fault I planted.
+- A team of AI agents: a chair agent briefs eight seats (words, story, the edit, visuals, pages, facts, growth and assembly), each with a written charter. Each writes only in its own folder, and nothing is published or sent without my approval.
+- I trust a check only after watching it catch a fault I planted.
 
 ## Elsewhere
 

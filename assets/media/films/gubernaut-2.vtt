@@ -1,0 +1,189 @@
+WEBVTT
+
+1
+00:00:00.180 --> 00:00:03.750
+<v Dushyant Sharma>The agents stuck in a recursive
+loop stop making progress,
+
+2
+00:00:04.100 --> 00:00:06.530
+<v Dushyant Sharma>but the token budget keeps draining.</v>
+
+3
+00:00:06.920 --> 00:00:08.510
+<v Dushyant Sharma>Gubernaut solves this problem.</v>
+
+4
+00:00:08.700 --> 00:00:13.260
+<v Dushyant Sharma>It sits as a deterministic control
+layer between an AI agent and the
+
+5
+00:00:13.300 --> 00:00:14.690
+<v Dushyant Sharma>LLM endpoint,</v>
+
+6
+00:00:15.050 --> 00:00:19.398
+In 1788, James Watt gave
+the steam engine a governor.
+
+7
+00:00:19.473 --> 00:00:22.173
+Gubernaut is that
+governor for AI agents.
+
+8
+00:00:22.213 --> 00:00:24.263
+Before each call: carry on,
+
+9
+00:00:24.303 --> 00:00:26.353
+change approach, or stop.
+
+10
+00:00:29.403 --> 00:00:31.186
+It decides on the agent's behaviour,
+
+11
+00:00:31.226 --> 00:00:32.381
+turn by turn.
+
+12
+00:00:32.456 --> 00:00:34.390
+Same input, same decision.
+
+13
+00:00:34.430 --> 00:00:36.155
+It comes in two forms.
+
+14
+00:00:37.055 --> 00:00:39.505
+<v Dushyant Sharma>Tiller is a proxy
+on your own machine.
+
+15
+00:00:39.575 --> 00:00:43.185
+<v Dushyant Sharma>Every request your agent
+sends passes through it first.
+
+16
+00:00:43.728 --> 00:00:45.918
+<v Dushyant Sharma>One command installs
+Gubernaut Tiller.
+
+17
+00:00:46.515 --> 00:00:50.925
+<v Dushyant Sharma>Change one line in your code and
+its requests point at Tiller.
+
+18
+00:00:51.248 --> 00:00:52.958
+<v Dushyant Sharma>Where a proxy won't fit,</v>
+
+19
+00:00:53.388 --> 00:00:56.018
+<v Dushyant Sharma>Keel decides inside
+your own program.
+
+20
+00:00:56.431 --> 00:00:57.796
+Both run the same governor,
+
+21
+00:00:57.836 --> 00:00:59.897
+in Python, TypeScript and Rust.
+
+22
+00:00:59.972 --> 00:01:02.022
+It works with four agent frameworks.
+
+23
+00:01:02.892 --> 00:01:06.442
+<v Dushyant Sharma>Here, I send repetitive
+requests four times.
+
+24
+00:01:06.772 --> 00:01:10.082
+<v Dushyant Sharma>Tiller identifies and
+stops the request.
+
+25
+00:01:10.372 --> 00:01:12.842
+<v Dushyant Sharma>The first two say carry on.</v>
+
+26
+00:01:13.092 --> 00:01:15.132
+<v Dushyant Sharma>The third says change approach.</v>
+
+27
+00:01:15.172 --> 00:01:16.802
+<v Dushyant Sharma>The fourth is stopped,</v>
+
+28
+00:01:17.132 --> 00:01:18.782
+<v Dushyant Sharma>and it costs nothing.</v>
+
+29
+00:01:19.405 --> 00:01:22.070
+In seven setups on
+four model families,
+
+30
+00:01:22.110 --> 00:01:27.027
+a repeating loop's bill
+fell 79.8% to 95.9%.
+
+31
+00:01:27.102 --> 00:01:29.791
+Gubernaut's paper set
+its test in advance.
+
+32
+00:01:29.982 --> 00:01:33.680
+Its data, transcripts and
+scoring scripts are public.
+
+33
+00:01:37.830 --> 00:01:40.832
+The same governor runs
+inside Gemanaut and Solanaut.
+
+34
+00:01:40.872 --> 00:01:42.956
+Both check what AI agents pay.
+
+35
+00:01:43.936 --> 00:01:48.146
+<v Dushyant Sharma>The long-term direction is in the
+field of robotics and embodied AI.
+
+36
+00:01:48.589 --> 00:01:51.289
+Engines got governors
+and kept a steady speed.
+
+37
+00:01:51.364 --> 00:01:53.541
+AI agents now act on their own.
+
+38
+00:01:53.674 --> 00:01:55.968
+Gubernaut decides, before each step,
+
+39
+00:01:56.008 --> 00:01:57.384
+whether they should.
+
+40
+00:01:58.134 --> 00:02:00.264
+<v Dushyant Sharma>Tiller and Keel are
+free and open source.
+
+41
+00:02:00.834 --> 00:02:02.044
+<v Dushyant Sharma>I'm Dushyant Sharma,</v>
+
+42
+00:02:02.934 --> 00:02:04.464
+<v Dushyant Sharma>the builder of Gubernaut.</v>
+

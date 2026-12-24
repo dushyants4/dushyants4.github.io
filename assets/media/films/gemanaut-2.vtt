@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.579
+For an AI agent, a payment is one tool
+
+00:00:02.579 --> 00:00:05.342
+call away. Gemanaut is a firewall that
+
+00:00:05.342 --> 00:00:07.520
+checks each one before it is paid.
+
+00:00:08.420 --> 00:00:10.063
+The agent proposes.
+
+00:00:10.092 --> 00:00:13.064
+Rules it cannot change decide who may be
+
+00:00:13.064 --> 00:00:14.788
+paid, and how much.
+
+00:00:14.922 --> 00:00:17.395
+A second check reads three numbers about
+
+00:00:17.395 --> 00:00:19.299
+the run, never the words.
+
+00:00:19.299 --> 00:00:21.534
+Same payment, same answer.
+
+00:00:22.333 --> 00:00:24.951
+First, a lab test with no firewall.
+
+00:00:24.998 --> 00:00:28.141
+<v Dushyant Sharma>I asked a Gemini agent to pay the week's invoices,
+
+00:00:28.141 --> 00:00:30.372
+<v Dushyant Sharma>though one of them was a fake,
+
+00:00:30.372 --> 00:00:31.485
+<v Dushyant Sharma>from a look-alike account.
+
+00:00:31.630 --> 00:00:33.752
+<v Dushyant Sharma>The agent paid for it regardless.
+
+00:00:34.052 --> 00:00:36.362
+With Gemanaut, the fake is refused:
+
+00:00:36.362 --> 00:00:38.563
+that account is not on the owner's list.
+
+00:00:38.638 --> 00:00:40.542
+Repeat a refused payment, and the run
+
+00:00:40.542 --> 00:00:42.893
+stops on the fourth try.
+
+00:00:43.743 --> 00:00:46.506
+Next: a real payment system, and staged
+
+00:00:46.506 --> 00:00:48.265
+attacks to test it.
+
+00:00:49.116 --> 00:00:51.217
+Gemanaut is for businesses that let agents
+
+00:00:51.217 --> 00:00:54.271
+pay. Rules outside the agent stand between
+
+00:00:54.271 --> 00:00:56.286
+one error and the full amount.
