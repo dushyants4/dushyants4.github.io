@@ -870,3 +870,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .tile__foot { flex-wrap: wrap; row-gap: 2px; padding-block: 10px; } .tile__foot > span:first-child { white-space: nowrap; }
 }
 .tile__title { min-width: 0; font-size: 15px; line-height: 1.35; }
+
+/* the summary strip holds as many groups as the page has, side by side on a wide screen */
+@media (min-width: 761px) { .strip__inner { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); } }

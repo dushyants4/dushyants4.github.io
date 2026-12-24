@@ -13,10 +13,6 @@
 - [Hidden State Bench](https://github.com/dushyants4/hidden-state-bench): 308 synthetic datasets with their answer keys, and a scorer in Python and MATLAB, released 18 December 2026.
 - Earlier engineering: a neural network trained to pick metabolites out of an NMR scan (a team project), flight control for a four-rotor drone in Simulink, a six-joint robot arm driven from a phone (a team project), a two-stage CMOS amplifier designed at 65 nm, a 3D-printed shredder and a cover machined in simulation (a team project), and a smartphone life-cycle study.
 
-## How the work gets made
-
-- A team of AI agents: a chair agent briefs eight seats (words, story, the edit, visuals, pages, facts, growth and assembly), each with a written charter. Each writes only in its own folder, and nothing is published or sent without my approval.
-- I trust a check only after watching it catch a fault I planted.
 
 ## Elsewhere
 
