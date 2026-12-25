@@ -7,8 +7,8 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   // a paper copy shows every fold open
-  window.addEventListener("beforeprint", () => document.querySelectorAll("details.more").forEach((d) => { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; }));
-  window.addEventListener("afterprint", () => document.querySelectorAll("details.more").forEach((d) => { d.open = d.dataset.wasOpen === "1"; }));
+  window.addEventListener("beforeprint", () => document.querySelectorAll("details.fold").forEach((d) => { d.dataset.wasOpen = d.open ? "1" : ""; d.open = true; }));
+  window.addEventListener("afterprint", () => document.querySelectorAll("details.fold").forEach((d) => { d.open = d.dataset.wasOpen === "1"; }));
 
   /* ---------- reveal: only what starts below the fold waits for the scroll ---------- */
   if (!reduce && hasIO) {
@@ -73,24 +73,24 @@
     el.addEventListener("pointerenter", follow); el.addEventListener("pointermove", follow, { passive: true });
   });
 
-  /* ---------- each project's five steps: the tracker beside them follows the reading ---------- */
-  document.querySelectorAll("[data-stepper]").forEach((stepper) => {
-    const walk = stepper.closest(".walk"); if (!walk || !hasIO) return;
-    const steps = [...walk.querySelectorAll("[data-step]")], fillEl = stepper.querySelector(".stepper__fill");
-    const linkOf = (k) => stepper.querySelector(`[data-step-link="${k}"]`);
-    const set = (i) => {
-      steps.forEach((s, j) => { const a = linkOf(s.dataset.step); if (!a) return; a.classList.toggle("is-done", j < i); if (j === i) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current"); });
-      if (fillEl) fillEl.style.transform = `scaleY(${steps.length > 1 ? i / (steps.length - 1) : 0})`;
-    };
-    const seen = new Set();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
-      const first = steps.findIndex((st) => seen.has(st));
-      if (first >= 0) set(first);
-    }, { rootMargin: "-35% 0px -55% 0px" });
-    steps.forEach((st) => io.observe(st));
-    set(0);
-  });
+  /* ---------- the fold-outs: a link into one opens it, and one switch opens or shuts them all ---------- */
+  const folds = [...document.querySelectorAll("details.fold")];
+  const openAt = (hash) => {
+    if (!hash || hash.length < 2) return;
+    const t = document.getElementById(decodeURIComponent(hash.slice(1))), d = t && t.closest("details.fold");
+    if (d && !d.open) { d.open = true; requestAnimationFrame(() => t.scrollIntoView()); }
+  };
+  window.addEventListener("hashchange", () => openAt(location.hash)); openAt(location.hash);
+  const allBtn = document.querySelector("[data-folds]");
+  if (allBtn && folds.length) {
+    const more = allBtn.textContent, less = allBtn.dataset.less;
+    allBtn.hidden = false;
+    allBtn.addEventListener("click", () => {
+      const on = allBtn.getAttribute("aria-pressed") !== "true";
+      folds.forEach((d) => { d.open = on; });
+      allBtn.setAttribute("aria-pressed", String(on)); allBtn.textContent = on ? less : more;
+    });
+  }
 
   /* ---------- the rail (wide screens) and the thread (the rest): where you are among the projects ---------- */
   const rail = document.querySelector("[data-rail-nav]"), thread = document.querySelector("[data-thread]");
