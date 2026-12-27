@@ -1149,3 +1149,135 @@ html:has(dialog[open]) { overflow: hidden; }
 .nav__mark { box-shadow: none; } .nav__name:hover .nav__mark { box-shadow: 0 0 0 4px var(--gold-wash); }
 .contact { background: var(--white); } .contact::before, .contact::after { display: none; }
 @media (max-width: 719px) { .hero__plates.lbs--grid2 > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- The horizon (the owner's pick, 27 Dec 2026) ----------
+   "I still want the rising out of the sun kind of look ... lose the curtains ... that Roman emperor kind of look ...
+   galaxy, cold stardust, and engineering." Of the look called Horizon: "Lock this one in, with a blend and bleeding of
+   gold, white, silver." Of the poster look: "This one can also be mixed in."
+   A night sky with cold stardust above, a pearl floor ruled in true perspective below, and the photo rising with a cold
+   sun on the line between them. From the poster: the heavy name and the long tick curve. Gold is metal and a dawn
+   colour: the sun's limb, the dawn band, the horizon rule, major ticks, a reflection on the floor, a control's edge.
+   Never a warm glow round the head. The picture is drawn by assets/js/sky.js from the custom properties on .hero__art;
+   the layout is here, so the page reads without the script. Design: the design seat's look-8g and SPEC-8.
+   Kept, on the owner's earlier word: the light that follows the pointer, lit edges, lifts, the shine across the name,
+   blur-to-sharp arrivals, the breathing dot, the scroll hint. */
+:root { --display: var(--text); }   /* the Roman capitals are off the page; the font file is no longer fetched */
+.hero--horizon { --snow: #f4f8fc; --cta-edge: var(--gold); --ghost-edge: var(--gold-edge); display: block; min-height: 100svh; padding: 0; overflow: clip; isolation: isolate; background: none; }
+.hero--horizon[data-gold="1"] { --cta-edge: rgba(197, 160, 89, .7); --ghost-edge: var(--chrome-deep); }
+.hero--horizon[data-gold="3"] { --cta-edge: var(--gold-pale); }
+.hero--horizon::before { content: none; }
+.hero__art {
+  --seed: 88;
+  --night-0: #060a12; --night-1: #0f1a2c; --night-2: #223650; --steel-lift: #40597b; --day-blue: #7b9abd; --day-pale: #c6d6ea;
+  --dawn-cold-1: #dbe8f7; --dawn-cold-2: #e9f2fc; --dawn-cold-3: #f6faff;
+  --dawn-warm-1: #efe4cb; --dawn-warm-2: #e9c983; --dawn-warm-3: #f7e8c4;
+  --pearl: #fbfaf7; --floor-shade: #dde3eb; --silver-line: #8e9aab; --silver-light: #e9eef4;
+  --ink-line: #172538; --tick-silver: #d9e2ee; --tick-gold: #e3c583; --art-gold: #c5a059; --art-gold-deep: #946d22;
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  /* what shows before the canvas has drawn, or without scripts: night above, floor below */
+  background: linear-gradient(180deg, #060a12 0, #223650 26%, #40597b 36%, #f4ecd8 44%, #fbfaf7 44.2%, #dde3eb 100%);
+}
+.hero__art canvas { display: block; width: 100%; height: 100%; }
+/* how much gold, one number on the section (content/films.json, hero_gold): limb line, dawn band, floor reflection,
+   share of gold stars, floor inlay, tick strength, the horizon rule */
+[data-gold="1"] .hero__art { --g-limb: .55; --g-dawn: .22; --g-reflect: .10; --g-stars: .02; --g-inlay: 0; --g-tick: .45; --g-horizon: 0; }
+[data-gold="2"] .hero__art { --g-limb: .95; --g-dawn: .62; --g-reflect: .46; --g-stars: .07; --g-inlay: 0; --g-tick: 1; --g-horizon: 1; }
+[data-gold="3"] .hero__art { --g-limb: 1; --g-dawn: 1; --g-reflect: .85; --g-stars: .16; --g-inlay: .75; --g-tick: 1; --g-horizon: 1; }
+
+/* phone first: the figure on the horizon, the words on the floor */
+.hero--horizon .hero__inner { position: relative; z-index: 2; max-width: none; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 78px 20px 26px; }
+/* the cut-out: its flat lower edge sits below the horizon, out of sight; its straight sides thin into the light */
+.avatar--rise { width: min(300px, 36svh, 78vw); height: auto; aspect-ratio: 1 / .86; margin: 0; overflow: hidden; flex: none; }
+.avatar--rise img { width: 100%; height: auto; border-radius: 0; object-fit: contain; background: none; animation: rise 1.5s var(--ease) both;
+  -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 12.5%, #000 87.5%, transparent 95.5%); mask-image: linear-gradient(to right, transparent 4%, #000 12.5%, #000 87.5%, transparent 95.5%); }
+@keyframes rise { from { opacity: 0; transform: translateY(6%); } to { opacity: 1; transform: none; } }
+.hero__copy { display: flex; flex-direction: column; align-items: center; margin-top: 12px; }
+.hero--horizon .pill { margin: 0 0 8px; padding: 5px 14px; font: 500 13.5px/1.4 var(--mono); }
+.hero--horizon .hero__title { margin: 0 0 10px; font: 850 min(16.4vw, 72px)/.87 var(--text); letter-spacing: -.045em; }
+.hero--horizon .hero__first, .hero--horizon .hero__last { display: block; white-space: nowrap; }
+.hero--horizon .hero__meng { margin: 0 0 0 10px; padding: 5px 6px 4px 8px; font: 500 13px/1 var(--mono); letter-spacing: .08em; vertical-align: top; position: relative; top: 4px; background: rgba(255, 255, 255, .9); }
+.hero--horizon .hero__cred, .hero--horizon .hero__who { margin: 0; color: #3b4654; font-size: 15px; }
+.hero--horizon .hero__line { margin: 10px 0 0; max-width: 29em; font: 500 17.5px/1.45 var(--text); letter-spacing: -.006em; }
+.hero__actions { display: flex; flex-direction: column; align-items: center; }
+.hero--horizon .hero__cta { margin: 14px 0 0; gap: 10px; }
+.hero--horizon .hero__cta .btn { padding: 0 20px; font: 500 14px/1 var(--mono); background: rgba(255, 255, 255, .92); border-color: var(--ghost-edge); box-shadow: none; }
+.hero--horizon .hero__cta .btn--primary { background: var(--iron); border-color: var(--cta-edge); color: var(--gold-pale); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
+.hero--horizon .hero__cta .btn:hover { background: var(--white); color: var(--iron); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(125, 211, 252, .32), 0 18px 40px -14px rgba(226, 164, 40, .8); }
+/* the profiles: every outside link stays a button, small enough to sit in the first screen */
+.hero--horizon .hero__plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: auto; margin: 12px 0 0; }
+.hero--horizon .hero__plates .lb { --h: 44px; --mark: 18px; display: inline-flex; width: auto; font-size: 13.5px; box-shadow: var(--bevel); }
+.hero--horizon .hero__plates .lb__mark { width: 36px; }
+.hero--horizon .hero__plates .lb__label { flex: none; padding: 0 10px 0 9px; }
+.hero--horizon .hero__plates .lb__out { display: none; }
+.hero--horizon .hero__scroll { left: auto; right: 40px; translate: none; bottom: 18px; z-index: 4; }
+
+@media (min-width: 600px) and (max-width: 899px) { .avatar--rise { width: min(420px, 34svh, 76vw); } }
+/* a phone with the browser's bars showing: tighter, so the buttons stay in the first screen */
+@media (max-width: 899px) and (max-height: 779px) {
+  .hero--horizon .hero__inner { padding-top: 72px; padding-bottom: 12px; }
+  .avatar--rise { width: min(280px, 33svh, 76vw); }
+  .hero__copy { margin-top: 8px; }
+  .hero--horizon .pill { margin-bottom: 4px; }
+  .hero--horizon .hero__title { font-size: min(16.4vw, 60px); margin-bottom: 8px; }
+  .hero--horizon .hero__cred, .hero--horizon .hero__who { font-size: 14px; line-height: 1.4; }
+  .hero--horizon .hero__line { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+  .hero--horizon .hero__cta { margin-top: 10px; }
+  .hero--horizon .hero__cta .btn { min-height: 46px; }
+  .hero--horizon .hero__plates { margin-top: 8px; }
+}
+
+@media (min-width: 900px) {
+  /* one screen, whatever its height: everything hangs from the horizon */
+  .hero--horizon { --hz: clamp(290px, 53vh, 600px); --hz: clamp(290px, 53svh, 600px); --fig: min(calc((var(--hz) - 70px) / .86), 34vw); height: max(100vh, 640px); height: max(100svh, 640px); min-height: 0; }
+  .hero__art { background: linear-gradient(180deg, #060a12 0, #223650 calc(var(--hz) * .5), #40597b calc(var(--hz) * .69), #f4ecd8 var(--hz), #fbfaf7 calc(var(--hz) + 1px), #dde3eb 100%); }
+  .hero--horizon .hero__inner { position: static; display: block; padding: 0; }
+  .avatar--rise { position: absolute; z-index: 2; width: var(--fig); left: calc(50% - var(--fig) * .49); top: calc(var(--hz) - var(--fig) * .86); }
+  .hero__copy { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--hz) + min(1.6svh, 18px)); bottom: 12px; margin: 0; }
+  .hero--horizon .pill { margin: 0 0 min(.6svh, 6px); }
+  .hero--horizon .hero__title { font-size: min(8.5vw, 15.2svh); margin-bottom: min(1.2svh, 12px); }
+  .hero--horizon .hero__first, .hero--horizon .hero__last { display: inline; }
+  .hero--horizon .hero__meng { margin-left: 16px; top: .12em; font-size: 15px; padding: 7px 9px 6px 10px; }
+  .hero__creds { display: flex; gap: 22px; justify-content: center; white-space: nowrap; }
+  .hero--horizon .hero__line { margin-top: min(1.2svh, 12px); max-width: 39em; font-size: clamp(17px, 2.25svh, 20px); line-height: 1.42; }
+  .hero__actions { flex: 1; align-self: stretch; }
+  .hero--horizon .hero__cta { margin-top: min(1.9svh, 17px); }
+  .hero--horizon .hero__plates { margin: auto 0 0; gap: 10px; }
+  .hero--horizon .hero__plates .lb { --h: 46px; --mark: 20px; font-size: 14px; }
+  .hero--horizon .hero__plates .lb__mark { width: 44px; }
+  .hero--horizon .hero__plates .lb__label { padding: 0 14px 0 12px; }
+}
+/* a short laptop: buttons and profiles share one row, so nothing needs a scroll */
+@media (min-width: 900px) and (max-height: 779px) {
+  .hero--horizon { height: max(100vh, 600px); height: max(100svh, 600px); }
+  .hero__actions { flex: none; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-self: center; gap: 10px 28px; margin-top: 14px; }
+  .hero--horizon .hero__cta { margin: 0; }
+  .hero--horizon .hero__cta .btn { min-height: 46px; }
+  .hero--horizon .hero__plates { margin: 0; }
+}
+
+/* the top bar over the night: light until the page moves, then the usual veil of ice */
+.nav__name { font: 500 13.5px/1 var(--mono); letter-spacing: .14em; }
+/* the bar carries the sky's own two colours as its ground (set by sky.js; the stars ease in below it), so the light
+   text has a real dark ground behind it, for the eye and for the audit */
+html:not(.no-js) .nav--sky:not(.is-scrolled) { background: linear-gradient(var(--sky-nav-0, #060a12), var(--sky-nav-1, #0b131f)) border-box; background-color: var(--sky-nav-0, #060a12); }
+html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__name { color: #f4f8fc; }
+html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__mark::after { background: #f4f8fc; }
+@media (min-width: 761px) {
+  html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__links a { color: #dbe6f2; }
+  html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__links a:hover, html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__links a.is-active { color: #ffffff; }
+}
+.no-js .nav--sky::before { opacity: 1; }
+.nav--sky.is-scrolled { border-bottom-color: rgba(197, 160, 89, .55); }
+.nav--sky .nav__name { transition: none; }   /* the two states swap at once: never light text on the white veil */
+
+/* the type down the page: heavy Inter where the Roman capitals stood, the same sizes doing the same jobs */
+.section__title, .head .section__title { font-family: var(--text); font-weight: 820; letter-spacing: -.022em; margin-right: 0; }
+.contact__title { font: 820 clamp(26px, 4.4vw, 46px)/1.1 var(--text); letter-spacing: -.028em; }
+.about__side h3 { font: 500 13px/1.3 var(--mono); letter-spacing: .08em; color: var(--gold-ink); }
+
+@media print {
+  .hero__art { display: none !important; }
+  .hero--horizon { height: auto; min-height: 0; }
+  .hero--horizon .hero__inner { display: block; padding: 0; }
+  .hero__copy { position: static; }
+}
