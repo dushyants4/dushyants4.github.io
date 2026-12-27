@@ -816,9 +816,6 @@ html:has(dialog[open]) { overflow: hidden; }
   a, button, summary, input, [role="switch"] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .nav__name { min-height: 44px; }
 
-  /* the bar steps out of the way going down and comes back on the first scroll up (site.js adds .is-tucked) */
-  .nav { transition: border-color .4s, transform 260ms var(--ease); }
-  .nav.is-tucked { transform: translateY(-100%); }
 
   /* ── the page's rhythm ── */
   .section { padding: 48px 0; }
@@ -1162,6 +1159,26 @@ html:has(dialog[open]) { overflow: hidden; }
    Kept, on the owner's earlier word: the light that follows the pointer, lit edges, lifts, the shine across the name,
    blur-to-sharp arrivals, the breathing dot, the scroll hint. */
 :root { --display: var(--text); }   /* the Roman capitals are off the page; the font file is no longer fetched */
+/* The glide (the owner, 27 Dec 2026, after the horizon went live): "I want to keep the bar on top of portfolio fixed
+   all the time and on the bottom. And there is an illusion of infinite space under the image ... I want the scrolling
+   experience of content in front of the background ... like content gliding on the page." And then: "My face and
+   content on first screen should disappear after first scroll and content will glide on top of that pattern only."
+   So the opening (sky, sun, photo, words) is an ordinary first screen and scrolls away. The floor is its own layer
+   (.floor, the first thing in the body): it starts on the horizon, rises with the page until the horizon meets the
+   top bar, and stays there, as tall as the window, for the rest of the page. Every section after the opening is a
+   sheet that glides over it, with the floor showing between sheets. Two bars stay put: the night bar on top, the
+   profile bar (.dock) at the bottom. Everything hangs from two lengths: --hz, how far down the horizon is on the
+   first screen, and --fig, how wide the photo is. */
+:root { --nav-h: 68px; --dock-h: 60px; --sheet-side: 6px; --sheet-gap: clamp(64px, 16vh, 160px); --win: 100vh;
+  --fig: min(300px, 36vh, 78vw); --hz: calc(78px + var(--fig) * .86); }
+@supports (height: 100lvh) { :root { --win: 100lvh; --sheet-gap: clamp(64px, 16svh, 160px); --fig: min(300px, 36svh, 78vw); } }
+html { scroll-padding-bottom: calc(var(--dock-h) + 14px); }
+body { display: flow-root; padding-bottom: calc(var(--dock-h) + var(--sheet-gap)); }
+/* the floor. One pixel above the horizon belongs to it too (the dawn's last colour), so no seam can open under the sky;
+   that pixel hides under the top bar once the floor is pinned. Without scripts: a plain pearl floor */
+.floor { position: sticky; top: calc(var(--nav-h) - 1px); z-index: 0; height: calc(var(--win) - var(--nav-h) + 1px); margin: calc(var(--hz) - 1px) 0 calc(var(--nav-h) - var(--hz) - var(--win)); overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #f4ecd8 0, #c5a059 1px, #c5a059 3px, #fbfaf7 3px, #fbfaf7 30%, #dde3eb 62%); }
+.floor canvas { display: block; width: 100%; height: 100%; }
 .hero--horizon { --snow: #f4f8fc; --cta-edge: var(--gold); --ghost-edge: var(--gold-edge); display: block; min-height: 100svh; padding: 0; overflow: clip; isolation: isolate; background: none; }
 .hero--horizon[data-gold="1"] { --cta-edge: rgba(197, 160, 89, .7); --ghost-edge: var(--chrome-deep); }
 .hero--horizon[data-gold="3"] { --cta-edge: var(--gold-pale); }
@@ -1173,9 +1190,10 @@ html:has(dialog[open]) { overflow: hidden; }
   --dawn-warm-1: #efe4cb; --dawn-warm-2: #e9c983; --dawn-warm-3: #f7e8c4;
   --pearl: #fbfaf7; --floor-shade: #dde3eb; --silver-line: #8e9aab; --silver-light: #e9eef4;
   --ink-line: #172538; --tick-silver: #d9e2ee; --tick-gold: #e3c583; --art-gold: #c5a059; --art-gold-deep: #946d22;
-  position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
-  /* what shows before the canvas has drawn, or without scripts: night above, floor below */
-  background: linear-gradient(180deg, #060a12 0, #223650 26%, #40597b 36%, #f4ecd8 44%, #fbfaf7 44.2%, #dde3eb 100%);
+  /* the sky: from the top of the page down to the horizon (sky.js sets the height to the pixel) */
+  position: absolute; inset: 0 0 auto 0; height: var(--hz); z-index: 0; overflow: hidden; pointer-events: none;
+  /* what shows before the canvas has drawn, or without scripts: the night coming down to the dawn */
+  background: linear-gradient(180deg, #060a12 0, #0f1a2c 24%, #223650 50%, #40597b 69%, #7b9abd 80%, #c6d6ea 87%, #efe4cb 91%, #f4ecd8 100%);
 }
 .hero__art canvas { display: block; width: 100%; height: 100%; }
 /* how much gold, one number on the section (content/films.json, hero_gold): limb line, dawn band, floor reflection,
@@ -1185,9 +1203,9 @@ html:has(dialog[open]) { overflow: hidden; }
 [data-gold="3"] .hero__art { --g-limb: 1; --g-dawn: 1; --g-reflect: .85; --g-stars: .16; --g-inlay: .75; --g-tick: 1; --g-horizon: 1; }
 
 /* phone first: the figure on the horizon, the words on the floor */
-.hero--horizon .hero__inner { position: relative; z-index: 2; max-width: none; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 78px 20px 26px; }
-/* the cut-out: its flat lower edge sits below the horizon, out of sight; its straight sides thin into the light */
-.avatar--rise { width: min(300px, 36svh, 78vw); height: auto; aspect-ratio: 1 / .86; margin: 0; overflow: hidden; flex: none; }
+.hero--horizon .hero__inner { position: relative; z-index: 2; max-width: none; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 78px 20px 44px; }
+/* the cut-out: its flat lower edge sits on the horizon; its straight sides thin into the light */
+.avatar--rise { width: var(--fig); height: auto; aspect-ratio: 1 / .86; margin: 0; overflow: hidden; flex: none; }
 .avatar--rise img { width: 100%; height: auto; border-radius: 0; object-fit: contain; background: none; animation: rise 1.5s var(--ease) both;
   -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 12.5%, #000 87.5%, transparent 95.5%); mask-image: linear-gradient(to right, transparent 4%, #000 12.5%, #000 87.5%, transparent 95.5%); }
 @keyframes rise { from { opacity: 0; transform: translateY(6%); } to { opacity: 1; transform: none; } }
@@ -1203,19 +1221,14 @@ html:has(dialog[open]) { overflow: hidden; }
 .hero--horizon .hero__cta .btn { padding: 0 20px; font: 500 14px/1 var(--mono); background: rgba(255, 255, 255, .92); border-color: var(--ghost-edge); box-shadow: none; }
 .hero--horizon .hero__cta .btn--primary { background: var(--iron); border-color: var(--cta-edge); color: var(--gold-pale); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16); }
 .hero--horizon .hero__cta .btn:hover { background: var(--white); color: var(--iron); border-color: var(--gold); box-shadow: 0 0 0 4px rgba(125, 211, 252, .32), 0 18px 40px -14px rgba(226, 164, 40, .8); }
-/* the profiles: every outside link stays a button, small enough to sit in the first screen */
-.hero--horizon .hero__plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: auto; margin: 12px 0 0; }
-.hero--horizon .hero__plates .lb { --h: 44px; --mark: 18px; display: inline-flex; width: auto; font-size: 13.5px; box-shadow: var(--bevel); }
-.hero--horizon .hero__plates .lb__mark { width: 36px; }
-.hero--horizon .hero__plates .lb__label { flex: none; padding: 0 10px 0 9px; }
-.hero--horizon .hero__plates .lb__out { display: none; }
-.hero--horizon .hero__scroll { left: auto; right: 40px; translate: none; bottom: 18px; z-index: 4; }
+.hero--horizon .hero__scroll { left: auto; right: 40px; translate: none; bottom: calc(var(--dock-h) + 16px); z-index: 4; }
 
-@media (min-width: 600px) and (max-width: 899px) { .avatar--rise { width: min(420px, 34svh, 76vw); } }
-/* a phone with the browser's bars showing: tighter, so the buttons stay in the first screen */
+@media (min-width: 600px) and (max-width: 899px) { :root { --fig: min(420px, 34vh, 76vw); } @supports (height: 100lvh) { :root { --fig: min(420px, 34svh, 76vw); } } }
+/* a phone with the browser's bars showing: tighter */
 @media (max-width: 899px) and (max-height: 779px) {
-  .hero--horizon .hero__inner { padding-top: 72px; padding-bottom: 12px; }
-  .avatar--rise { width: min(280px, 33svh, 76vw); }
+  :root { --fig: min(280px, 33vh, 76vw); --hz: calc(72px + var(--fig) * .86); }
+  @supports (height: 100lvh) { :root { --fig: min(280px, 33svh, 76vw); } }
+  .hero--horizon .hero__inner { padding-top: 72px; }
   .hero__copy { margin-top: 8px; }
   .hero--horizon .pill { margin-bottom: 4px; }
   .hero--horizon .hero__title { font-size: min(16.4vw, 60px); margin-bottom: 8px; }
@@ -1223,52 +1236,77 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero--horizon .hero__line { margin-top: 8px; font-size: 16px; line-height: 1.4; }
   .hero--horizon .hero__cta { margin-top: 10px; }
   .hero--horizon .hero__cta .btn { min-height: 46px; }
-  .hero--horizon .hero__plates { margin-top: 8px; }
 }
 
 @media (min-width: 900px) {
   /* one screen, whatever its height: everything hangs from the horizon */
-  .hero--horizon { --hz: clamp(290px, 53vh, 600px); --hz: clamp(290px, 53svh, 600px); --fig: min(calc((var(--hz) - 70px) / .86), 34vw); height: max(100vh, 640px); height: max(100svh, 640px); min-height: 0; }
-  .hero__art { background: linear-gradient(180deg, #060a12 0, #223650 calc(var(--hz) * .5), #40597b calc(var(--hz) * .69), #f4ecd8 var(--hz), #fbfaf7 calc(var(--hz) + 1px), #dde3eb 100%); }
+  :root { --dock-h: 64px; --sheet-side: clamp(8px, 1.25vw, 28px); --hz: clamp(290px, 53vh, 600px); --fig: min(calc((var(--hz) - 70px) / .86), 34vw); }
+  @supports (height: 100lvh) { :root { --hz: clamp(290px, 53svh, 600px); } }
+  .hero--horizon { height: max(100vh, 640px); height: max(100svh, 640px); min-height: 0; }
   .hero--horizon .hero__inner { position: static; display: block; padding: 0; }
-  .avatar--rise { position: absolute; z-index: 2; width: var(--fig); left: calc(50% - var(--fig) * .49); top: calc(var(--hz) - var(--fig) * .86); }
-  .hero__copy { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--hz) + min(1.6svh, 18px)); bottom: 12px; margin: 0; }
+  .avatar--rise { position: absolute; z-index: 2; left: calc(50% - var(--fig) * .49); top: calc(var(--hz) - var(--fig) * .86); }
+  .hero__copy { position: absolute; z-index: 4; left: 0; right: 0; top: calc(var(--hz) + min(1.6svh, 18px)); bottom: calc(var(--dock-h) + 12px); margin: 0; }
   .hero--horizon .pill { margin: 0 0 min(.6svh, 6px); }
   .hero--horizon .hero__title { font-size: min(8.5vw, 15.2svh); margin-bottom: min(1.2svh, 12px); }
   .hero--horizon .hero__first, .hero--horizon .hero__last { display: inline; }
   .hero--horizon .hero__meng { margin-left: 16px; top: .12em; font-size: 15px; padding: 7px 9px 6px 10px; }
   .hero__creds { display: flex; gap: 22px; justify-content: center; white-space: nowrap; }
   .hero--horizon .hero__line { margin-top: min(1.2svh, 12px); max-width: 39em; font-size: clamp(17px, 2.25svh, 20px); line-height: 1.42; }
-  .hero__actions { flex: 1; align-self: stretch; }
   .hero--horizon .hero__cta { margin-top: min(1.9svh, 17px); }
-  .hero--horizon .hero__plates { margin: auto 0 0; gap: 10px; }
-  .hero--horizon .hero__plates .lb { --h: 46px; --mark: 20px; font-size: 14px; }
-  .hero--horizon .hero__plates .lb__mark { width: 44px; }
-  .hero--horizon .hero__plates .lb__label { padding: 0 14px 0 12px; }
 }
-/* a short laptop: buttons and profiles share one row, so nothing needs a scroll */
+/* a short laptop: the horizon sits a little higher, so the two buttons clear the bottom bar */
 @media (min-width: 900px) and (max-height: 779px) {
+  :root { --hz: clamp(270px, 47vh, 600px); }
+  @supports (height: 100lvh) { :root { --hz: clamp(270px, 47svh, 600px); } }
   .hero--horizon { height: max(100vh, 600px); height: max(100svh, 600px); }
-  .hero__actions { flex: none; flex-direction: row; flex-wrap: wrap; justify-content: center; align-items: center; align-self: center; gap: 10px 28px; margin-top: 14px; }
-  .hero--horizon .hero__cta { margin: 0; }
+  .hero--horizon .hero__title { font-size: min(8.5vw, 14svh); }
+  .hero--horizon .hero__cta { margin-top: 12px; }
   .hero--horizon .hero__cta .btn { min-height: 46px; }
-  .hero--horizon .hero__plates { margin: 0; }
 }
 
-/* the top bar over the night: light until the page moves, then the usual veil of ice */
+/* the top bar: the night's own colours as its ground (set by sky.js), on every screen and all the way down */
 .nav__name { font: 500 13.5px/1 var(--mono); letter-spacing: .14em; }
-/* the bar carries the sky's own two colours as its ground (set by sky.js; the stars ease in below it), so the light
-   text has a real dark ground behind it, for the eye and for the audit */
-html:not(.no-js) .nav--sky:not(.is-scrolled) { background: linear-gradient(var(--sky-nav-0, #060a12), var(--sky-nav-1, #0b131f)) border-box; background-color: var(--sky-nav-0, #060a12); }
-html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__name { color: #f4f8fc; }
-html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__mark::after { background: #f4f8fc; }
+.nav--sky { background: linear-gradient(var(--sky-nav-0, #060a12), var(--sky-nav-1, #0b131f)) border-box; background-color: var(--sky-nav-0, #060a12); }
+.nav--sky::before, .nav--sky.is-scrolled::before { opacity: 0; }
+.nav--sky .nav__name { color: #f4f8fc; transition: none; }
+.nav--sky .nav__mark::after { background: #f4f8fc; }
 @media (min-width: 761px) {
-  html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__links a { color: #dbe6f2; }
-  html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__links a:hover, html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__links a.is-active { color: #ffffff; }
+  .nav--sky .nav__links a { color: #dbe6f2; }
+  .nav--sky .nav__links a:hover, .nav--sky .nav__links a.is-active { color: #ffffff; }
 }
-.no-js .nav--sky::before { opacity: 1; }
 .nav--sky.is-scrolled { border-bottom-color: rgba(197, 160, 89, .55); }
-.nav--sky .nav__name { transition: none; }   /* the two states swap at once: never light text on the white veil */
+
+/* the bottom bar: the profiles, pinned on the floor. Every outside link stays a button */
+.dock { position: fixed; z-index: 45; inset: auto 0 0 0; display: flex; align-items: center; justify-content: center; height: calc(var(--dock-h) + env(safe-area-inset-bottom, 0px)); padding: 0 10px env(safe-area-inset-bottom, 0px);
+  background: rgba(246, 248, 250, .88); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-top: 1px solid rgba(197, 160, 89, .6); }
+.dock__plates { flex-wrap: nowrap; justify-content: center; gap: 10px; }
+.dock .lb { --h: 44px; --mark: 18px; display: inline-flex; width: auto; font-size: 13.5px; box-shadow: var(--bevel); }
+.dock .lb__mark { width: 44px; }
+.dock .lb__label { flex: none; padding: 0 12px 0 10px; }
+.dock .lb__out { display: none; }
+/* on a phone the five share the width, each a mark over its name */
+@media (max-width: 619px) {
+  .dock { padding-inline: 8px; }
+  .dock__plates { width: 100%; max-width: 440px; gap: 6px; }
+  .dock__plates li { flex: 1 1 0; min-width: 0; }
+  .dock .lb { --h: 48px; --mark: 17px; display: flex; flex-direction: column; width: 100%; font: 600 11px/1 var(--text); letter-spacing: 0; }
+  .dock .lb__mark { flex: 1; width: auto; border-right: 0; border-bottom: 1px solid rgba(148, 109, 34, .32); }
+  .dock .lb__label { justify-content: center; padding: 4px 0 5px; }
+  .dock .lb__text { text-align: center; }
+}
+@media (min-width: 900px) { .dock .lb { --h: 46px; --mark: 20px; font-size: 14px; } .dock .lb__label { padding: 0 14px 0 12px; } }
+
+/* the sheets: every section after the opening glides over the picture, and the picture shows between them */
+main > section:not(.hero), .foot {
+  position: relative; z-index: 1; width: min(100% - 2 * var(--sheet-side), var(--wrap) + 176px); margin: var(--sheet-gap) auto 0;
+  background-color: var(--alabaster); border: 1px solid var(--chrome); border-radius: var(--radius); box-shadow: inset 0 1px 0 #fff, 0 36px 70px -36px rgba(9, 20, 36, .55);
+}
+main > .strip { margin-top: 0; padding-bottom: 24px; }
+@media (max-width: 760px) { main > .strip { padding: 0; } }
+main > .section--earlier, main > .section--contact { margin-top: 0; border-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
+main > .section--projects:has(+ .section--earlier), main > .section--about:has(+ .section--contact) { border-radius: var(--radius) var(--radius) 0 0; }
+.foot__inner { border-top: 0; padding: 20px 0; }
+@media (min-width: 1280px) { .rail { left: max(calc(var(--sheet-side) + 10px), calc((100vw - var(--wrap)) / 2 - 72px)); } }
 
 /* the type down the page: heavy Inter where the Roman capitals stood, the same sizes doing the same jobs */
 .section__title, .head .section__title { font-family: var(--text); font-weight: 820; letter-spacing: -.022em; margin-right: 0; }
@@ -1276,8 +1314,10 @@ html:not(.no-js) .nav--sky:not(.is-scrolled) .nav__mark::after { background: #f4
 .about__side h3 { font: 500 13px/1.3 var(--mono); letter-spacing: .08em; color: var(--gold-ink); }
 
 @media print {
-  .hero__art { display: none !important; }
+  body { padding-bottom: 0; }
+  .hero__art, .floor, .dock { display: none !important; }
   .hero--horizon { height: auto; min-height: 0; }
   .hero--horizon .hero__inner { display: block; padding: 0; }
   .hero__copy { position: static; }
+  main > section:not(.hero), .foot { width: auto; margin-top: 0; border: 0; box-shadow: none; background: none; }
 }

@@ -3,13 +3,18 @@
    metal and as a dawn colour (the sun's limb, the dawn band, the horizon rule, major ticks, a reflection on the floor).
    One canvas, a fixed seed, redrawn on resize. The layout is CSS; this file measures the photo's box and draws round
    it. Colours and the gold strength come from the custom properties on .hero__art. No sentence lives here: the two
-   labels come from the section's data-l-* attributes. One movement, once, on arrival: the sun comes up. */
+   labels come from the section's data-l-* attributes. One movement, once, on arrival: the sun comes up.
+   Since the glide (27 Dec): on the page the picture is two canvases. The sky, the sun and the horizon's marks are
+   in the opening and leave with it. The floor is its own layer ([data-floor]), as tall as the window: it starts on
+   the horizon, rises with the page until the horizon meets the top bar, and stays there for the rest of the page
+   (CSS sticky, no script on scroll). Where there is no floor layer (the share card) one canvas carries it all. */
 (() => {
   const hero = document.querySelector("[data-sky]");
   if (!hero) return;
   const host = hero.querySelector(".hero__art"), stage = hero.querySelector("[data-avatar]"), cv = host && host.querySelector("canvas");
   if (!host || !stage || !cv || !cv.getContext) return;
   const ctx = cv.getContext("2d");
+  const floorEl = document.querySelector("[data-floor]"), fv = floorEl && floorEl.querySelector("canvas"), fx = fv && fv.getContext ? fv.getContext("2d") : null;
   const rng = (a) => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const rgb = (h) => { h = h.trim().replace("#", ""); return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); };
   const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
@@ -23,14 +28,16 @@
 
   function measure() {
     const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
-    const W = Math.round(hr.width), H = Math.round(hr.height), s = sr.width;
+    const W = Math.round(hr.width), s = sr.width;
     const HZ = Math.round(sr.bottom - hr.top), VX = sr.left - hr.left + s * 0.49;
-    if (W < 40 || H < 40 || s < 40 || HZ < 40) return null;                       // not laid out yet: nothing to draw
+    const bar = document.querySelector(".nav"), navH = bar ? bar.offsetHeight : 0;
+    // FH: how much floor is drawn. FHV: how much of it the first screen shows; the light on it is sized to that
+    const FH = fx ? floorEl.offsetHeight - 1 : Math.round(hr.height) - HZ, H = HZ + FH, FHV = fx ? Math.max(260, Math.min(FH, FH + navH - HZ)) : FH;
+    if (W < 40 || FH < 40 || s < 40 || HZ < 40) return null;                      // not laid out yet: nothing to draw
     const css = getComputedStyle(host), C = (n) => css.getPropertyValue(n).trim(), N = (n) => parseFloat(C(n)) || 0;
     const wide = W >= 900, R = s, CREST = s * 0.36, CY = HZ + R - CREST, R2 = R + (wide ? Math.max(18, s * 0.055) : 17);
-    const clear = [...document.querySelectorAll(".nav a, .nav button")].filter((n) => n.getClientRects().length && getComputedStyle(n).visibility !== "hidden").map((n) => { const b = n.getBoundingClientRect(); return [b.left - hr.left - 8, b.top - hr.top + 6, b.right - hr.left + 8, b.bottom - hr.top - 6]; });
-    const bar = document.querySelector(".nav"), navH = bar ? bar.offsetHeight : 0;
-    return { W, H, s, HZ, VX, wide, R, CREST, CY, R2, C, N, clear, navH, dpr: Math.min(2, window.devicePixelRatio || 1),
+    const clear = [...document.querySelectorAll(".nav a, .nav button")].filter((n) => n.getClientRects().length && getComputedStyle(n).visibility !== "hidden").map((n) => { const b = n.getBoundingClientRect(); return [b.left - hr.left - 8, b.top + 6, b.right - hr.left + 8, b.bottom - 6]; });
+    return { W, H, FH, FHV, s, HZ, VX, wide, R, CREST, CY, R2, C, N, clear, navH, dpr: Math.min(2, window.devicePixelRatio || 1),
       g: { limb: N("--g-limb"), dawn: N("--g-dawn"), ref: N("--g-reflect"), stars: N("--g-stars"), inlay: N("--g-inlay"), tick: N("--g-tick"), hor: N("--g-horizon") },
       mono: C("--mono") || "ui-monospace, monospace", lHorizon: hero.dataset.lHorizon || "", lLimb: hero.dataset.lLimb || "" };
   }
@@ -119,51 +126,60 @@
 
   /* the floor: pearl at the horizon, silver lines in true perspective, the sun lying on it, the horizon rule */
   function paintFloor(g, m) {
-    const { W, H, HZ, VX, s, wide, C, dpr } = m, FH = H - HZ;
-    g.fillStyle = lin(g, 0, HZ, 0, H, [[0, mix("#f7fbff", "#fdf8ea", m.g.dawn)], [0.3, C("--pearl")], [1, C("--floor-shade")]]);
+    const { W, H, FH, FHV, HZ, VX, s, wide, C, dpr } = m, HV = HZ + FHV;
+    g.fillStyle = lin(g, 0, HZ, 0, HV, [[0, mix("#f7fbff", "#fdf8ea", m.g.dawn)], [0.3, C("--pearl")], [1, C("--floor-shade")]]);
     g.fillRect(0, HZ, W, FH);
     // the lines are drawn apart, so they can sheen across and fade into the distance
     const off = document.createElement("canvas"); off.width = Math.round(W * dpr); off.height = Math.max(1, Math.round((FH + 2) * dpr));
     const o = off.getContext("2d"); o.setTransform(dpr, 0, 0, dpr, 0, -HZ * dpr);
     const sheen = lin(o, 0, 0, W, 0, [[0, C("--silver-line")], [VX / W - 0.22, C("--silver-line")], [VX / W - 0.07, "#c3ced9"], [VX / W, "#a9b5c4"], [VX / W + 0.07, "#c3ced9"], [VX / W + 0.22, C("--silver-line")], [1, C("--silver-line")]]);
-    const f = wide ? 760 : 420, cell = 0.55, zNear = f / (Math.max(FH, 260) + 2);
+    const f = wide ? 760 : 420, cell = 0.55, zNear = f / (Math.max(FHV, 260) + 2), zEdge = f / (Math.max(FH, 260) + 2);   // the first screen's nearest row, and the whole floor's
     const nV = Math.ceil((W / 2 + 200) / ((f * cell) / 14)) + 2;
     for (let k = -nV; k <= nV; k++) {
       const X = (k + 0.5) * cell, gold = m.g.inlay && ((k % 4) + 4) % 4 === 0;
-      seg(o, VX + (f * X) / zNear, HZ + f / zNear, VX + (f * X) / 40, HZ + f / 40, gold ? al(C("--art-gold"), m.g.inlay) : sheen, gold ? 1.4 : 1);
+      seg(o, VX + (f * X) / zEdge, HZ + f / zEdge, VX + (f * X) / 40, HZ + f / 40, gold ? al(C("--art-gold"), m.g.inlay) : sheen, gold ? 1.4 : 1);
     }
     let prevY = H + 60;
-    for (let k = 1; k < 70; k++) {
+    for (let k = Math.ceil((zEdge - zNear) / cell + 0.45); k < 70; k++) {              // the same rows as ever, carried on towards the eye
       const y = HZ + f / (zNear + k * cell - cell * 0.45);
       if (y - HZ < 14) break;
       if (prevY - y < 6) continue;
       prevY = y; seg(o, 0, Math.round(y) + 0.5, W, Math.round(y) + 0.5, sheen, 1);
     }
     o.globalCompositeOperation = "destination-in";
-    o.fillStyle = lin(o, 0, HZ, 0, H, [[0, "rgba(0,0,0,0)"], [0.05, "rgba(0,0,0,0)"], [0.28, "rgba(0,0,0,.42)"], [1, "rgba(0,0,0,.9)"]]);
+    o.fillStyle = lin(o, 0, HZ, 0, HV, [[0, "rgba(0,0,0,0)"], [0.05, "rgba(0,0,0,0)"], [0.28, "rgba(0,0,0,.42)"], [1, "rgba(0,0,0,.9)"]]);
     o.fillRect(0, HZ, W, FH + 2);
     g.drawImage(off, 0, HZ, W, FH + 2);
     // calm light behind the words
-    g.save(); g.translate(W / 2, HZ + FH * 0.48); g.scale(wide ? 600 : 300, FH * 0.56);
+    g.save(); g.translate(W / 2, HZ + FHV * 0.48); g.scale(wide ? 600 : 300, FHV * 0.56);
     g.fillStyle = rad(g, 0, 0, 0, 1, [[0, al(C("--pearl"), 0.92)], [0.6, al(C("--pearl"), 0.78)], [1, al(C("--pearl"), 0)]]);
     g.fillRect(-1, -1, 2, 2); g.restore();
     // the sun again, lying on the polished floor
     if (m.g.ref > 0) {
       g.save(); g.beginPath(); g.rect(0, HZ, W, FH); g.clip();
-      g.translate(VX, HZ); g.scale(Math.min(s * 0.74, W * 0.5), FH * 1.04);
+      g.translate(VX, HZ); g.scale(Math.min(s * 0.74, W * 0.5), FHV * 1.04);
       g.fillStyle = rad(g, 0, 0, 0, 1, [[0, al("#e7c579", (0.66 * m.g.ref).toFixed(3))], [0.34, al("#e9cd8e", (0.42 * m.g.ref).toFixed(3))], [0.68, al("#f1e2bd", (0.2 * m.g.ref).toFixed(3))], [1, al("#f1e2bd", 0)]]);
       g.fillRect(-1.2, 0, 2.4, 1.2); g.restore();
       const rg = rng(1307);                                                           // broken glints close under the horizon, above the words
       for (let i = 0; i < 56; i++) {
-        const t = rg() ** 1.6, y = HZ + 3 + t * Math.min(15, FH * 0.05), w = 8 + rg() * 42 * (1 - t * 0.5);
+        const t = rg() ** 1.6, y = HZ + 3 + t * Math.min(15, FHV * 0.05), w = 8 + rg() * 42 * (1 - t * 0.5);
         const x = VX + (rg() - 0.5) * (s * 0.9 + t * s * 0.5);
         seg(g, x - w / 2, Math.round(y) + 0.5, x + w / 2, Math.round(y) + 0.5, al(rg() < 0.5 ? C("--art-gold") : "#ffffff", ((0.25 + rg() * 0.5) * m.g.ref * (1 - t * 0.6)).toFixed(3)), 1);
       }
     }
-    // the horizon and its angle ticks
-    const hy = Math.round(HZ) + 0.5;
+    paintRule(g, m);
+  }
+
+  /* the horizon rule: the floor's own top edge; on the page the sky carries a copy, so the seam between the two layers never shows */
+  function paintRule(g, m) {
+    const { W, HZ, VX, s, C } = m, hy = Math.round(HZ) + 0.5;
     if (m.g.hor) seg(g, 0, hy + 0.25, W, hy + 0.25, lin(g, 0, 0, W, 0, [[0, C("--art-gold-deep")], [0.26, C("--art-gold")], [VX / W, "#f3dfae"], [0.74, C("--art-gold")], [1, C("--art-gold-deep")]]), 1.8);
     else { seg(g, 0, hy, W, hy, C("--ink-line"), 1); seg(g, VX - s * 0.55, hy + 1, VX + s * 0.55, hy + 1, al(C("--art-gold"), 0.8), 1); }
+  }
+
+  /* the angle ticks and the two labels standing on the horizon: sky furniture, they leave with the sky */
+  function paintMarks(g, m) {
+    const { W, HZ, VX, s, wide, C } = m, hy = Math.round(HZ) + 0.5;
     const fA = wide ? Math.max(W * 0.52, 640) : 300;
     for (let a = -60; a <= 60; a += 5) {
       const x = VX + fA * Math.tan(a * D2R);
@@ -176,6 +192,8 @@
   }
 
   const layer = (m, paint) => { const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; const g = c.getContext("2d"); g.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); paint(g, m); return c; };
+  /* what goes over the sun on the sky's canvas: with a floor layer, only the rule and the marks; without one, the floor too */
+  const paintTop = (g, m) => { if (fx) paintRule(g, m); else paintFloor(g, m); paintMarks(g, m); };
 
   /* p runs 0 to 1: how far the sun has come up. 1 is the finished picture. */
   function compose(L, p) {
@@ -184,7 +202,7 @@
     ctx.drawImage(L.sky, 0, 0);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cv.width, Math.round(m.HZ * d)); ctx.clip();
     ctx.globalAlpha = 0.35 + 0.65 * p; ctx.drawImage(L.sun, 0, Math.round((1 - p) * m.CREST * 0.62 * d)); ctx.restore();
-    ctx.drawImage(L.floor, 0, 0);
+    ctx.drawImage(L.top, 0, 0);
   }
 
   function draw() {
@@ -194,19 +212,28 @@
       const t = Math.min(1, m.navH / m.HZ), c = t <= 0.24 ? mix(m.C("--night-0"), m.C("--night-1"), t / 0.24) : mix(m.C("--night-1"), m.C("--night-2"), Math.min(1, (t - 0.24) / 0.26));
       const st = document.documentElement.style; st.setProperty("--sky-nav-0", m.C("--night-0")); st.setProperty("--sky-nav-1", c);
     }
-    cv.width = Math.round(m.W * m.dpr); cv.height = Math.round(m.H * m.dpr);
+    const skyH = fx ? m.HZ + 2 : m.H;                                                  // with a floor layer the sky's canvas ends just under the rule
+    host.style.height = fx ? skyH + "px" : "";
+    cv.width = Math.round(m.W * m.dpr); cv.height = Math.round(skyH * m.dpr);
+    if (fx) {                                                                          // the floor, once: its second row is the horizon, its first the dawn's last colour
+      fv.width = cv.width; fv.height = Math.round((m.FH + 1) * m.dpr);
+      fx.setTransform(m.dpr, 0, 0, m.dpr, 0, (1 - m.HZ) * m.dpr);
+      fx.fillStyle = mix(m.C("--dawn-cold-3"), m.C("--dawn-warm-3"), m.g.dawn); fx.fillRect(0, m.HZ - 1, m.W, 1);
+      paintFloor(fx, m);
+      floorEl.classList.add("is-drawn");
+    }
     cancelAnimationFrame(anim);
-    if (arrived || still.matches) {                                                    // the finished picture, straight onto the one canvas
+    if (arrived || still.matches) {                                                    // the finished picture, straight onto the canvas
       arrived = true;
-      ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); ctx.clearRect(0, 0, m.W, m.H);
+      ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0); ctx.clearRect(0, 0, m.W, skyH);
       paintSky(ctx, m);
       ctx.save(); ctx.beginPath(); ctx.rect(0, 0, m.W, m.HZ); ctx.clip(); paintSun(ctx, m); ctx.restore();
-      paintFloor(ctx, m);
+      paintTop(ctx, m);
       hero.classList.add("is-drawn");
       return;
     }
     arrived = true;                                                                    // once: the sun comes up
-    const L = { m, sky: layer(m, paintSky), sun: layer(m, paintSun), floor: layer(m, paintFloor) };
+    const L = { m, sky: layer(m, paintSky), sun: layer(m, paintSun), top: layer(m, paintTop) };
     const t0 = performance.now(), T = 1500;
     const step = (now) => {
       const t = Math.min(1, (now - t0) / T), p = 1 - (1 - t) ** 4;
@@ -216,13 +243,13 @@
     compose(L, 0); hero.classList.add("is-drawn"); anim = requestAnimationFrame(step);
   }
 
-  let raf = 0, lastW = 0, lastH = 0;
-  const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const r = hero.getBoundingClientRect(); if (Math.round(r.width) === lastW && Math.round(r.height) === lastH && M) return; lastW = Math.round(r.width); lastH = Math.round(r.height); draw(); }); };
+  let raf = 0, last = "";
+  const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const r = hero.getBoundingClientRect(), key = [Math.round(r.width), Math.round(r.height), Math.round(stage.getBoundingClientRect().width), floorEl ? floorEl.offsetHeight : 0].join(); if (key === last && M) return; last = key; draw(); }); };
   const img = stage.querySelector("img");
   const ready = [document.fonts && document.fonts.load ? document.fonts.load('400 12px "Plex Mono"').catch(() => {}) : null, document.fonts && document.fonts.ready, img && img.decode ? img.decode().catch(() => {}) : null];
   Promise.all(ready).then(() => {
     redraw();
-    if ("ResizeObserver" in window) { new ResizeObserver(redraw).observe(hero); new ResizeObserver(redraw).observe(stage); }
+    if ("ResizeObserver" in window) { const ro = new ResizeObserver(redraw); ro.observe(hero); ro.observe(stage); if (floorEl) ro.observe(floorEl); }
     addEventListener("resize", redraw);
   });
 })();

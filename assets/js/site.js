@@ -115,19 +115,8 @@
     const ask = () => { if (!queued) queued = requestAnimationFrame(measure); };
     window.addEventListener("scroll", ask, { passive: true }); window.addEventListener("resize", ask, { passive: true }); measure();
   }
-  /* phone: the bar steps out of the way while reading down and comes back on the first move up (or with the menu, or a key) */
-  const phone = window.matchMedia("(max-width: 760px)");
-  let lastY = window.scrollY;
-  const onScroll = () => {
-    if (!nav) return;
-    const y = window.scrollY;
-    nav.classList.toggle("is-scrolled", y > 12);
-    if (!phone.matches) { nav.classList.remove("is-tucked"); return; }
-    if (y < 120 || (toggle && toggle.getAttribute("aria-expanded") === "true")) { nav.classList.remove("is-tucked"); lastY = y; return; }
-    if (Math.abs(y - lastY) < 6) return;
-    nav.classList.toggle("is-tucked", y > lastY); lastY = y;
-  };
-  if (nav) nav.addEventListener("focusin", () => nav.classList.remove("is-tucked"));
+  /* the bar stays put on every screen (the owner, 27 Dec 2026: "keep the bar on top of portfolio fixed all the time") */
+  const onScroll = () => { if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 12); };
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   /* ---------- figures from the reports: one viewer for every gallery ---------- */
